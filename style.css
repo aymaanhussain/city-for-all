@@ -1,0 +1,270 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 15px/1.4 Arial, sans-serif;
+    background: #edf3ed;
+    color: #23382c;
+}
+
+header {
+    background: #245c42;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin: 4px 0;
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 1180px;
+    margin: 12px auto;
+    padding: 0 12px;
+}
+
+.stats div {
+    background: white;
+    text-align: center;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.stats strong {
+    display: block;
+    color: #245c42;
+    font-size: 20px;
+}
+
+/* Mission information */
+
+.mission {
+    max-width: 1156px;
+    margin: 10px auto;
+    padding: 10px 14px;
+    border-left: 5px solid #245c42;
+    background: #dcebdd;
+    border-radius: 6px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+h3 {
+    font-size: 15px;
+    margin: 12px 0 8px;
+}
+
+.mission p {
+    margin: 0;
+}
+
+/* Main game layout */
+
+.game {
+    display: grid;
+    grid-template-columns:
+        minmax(190px, 230px)
+        minmax(0, 1fr)
+        minmax(210px, 280px);
+
+    gap: 12px;
+    align-items: start;
+    max-width: 1180px;
+    margin: auto;
+    padding: 0 12px;
+}
+
+.panel {
+    min-width: 0;
+    padding: 12px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px #0001;
+}
+
+/* Buttons */
+
+button {
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    padding: 8px;
+    margin: 0 0 5px;
+    width: 100%;
+    border: 1px solid #a4b8a7;
+    border-radius: 6px;
+    background: #edf3ed;
+    color: #23382c;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #d5e8d5;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 3px solid #1259b0;
+    outline-offset: 2px;
+}
+
+button.selected {
+    border: 2px solid #245c42;
+    background: #d5e8d5;
+}
+
+.primary {
+    background: #245c42;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+.primary:hover:not(:disabled) {
+    background: #347a59;
+}
+
+/* City map */
+
+#city {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+    padding: 6px;
+    background: #597b4b;
+    border-radius: 8px;
+}
+
+#city .tile {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1;
+    padding: 2px;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid transparent;
+    background: #b8d59e;
+    font-size: 22px;
+    text-align: center;
+}
+
+#city .tile small {
+    font-size: 10px;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+#city .tile.risk {
+    background: #e4d4a4;
+}
+
+#city .tile.built {
+    background: #e8ddc9;
+}
+
+#city .tile.flooded {
+    background: #93c5e2;
+}
+
+#city .tile.path {
+    background: #a4e2ad;
+    border-color: #245c42;
+}
+
+#city .tile.active,
+#city .tile:hover:not(:disabled) {
+    border-color: #1259b0;
+}
+
+/* Resident feedback */
+
+#message {
+    padding: 10px;
+    background: #e8f1e8;
+    border-radius: 6px;
+    white-space: pre-line;
+}
+
+#feedback {
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+#feedback p {
+    margin: 5px 0;
+    padding: 8px;
+    background: #f3f5f3;
+    border-left: 3px solid #648b6c;
+    font-size: 13px;
+}
+
+.note,
+.legend,
+#selection {
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    padding: 14px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+    .game {
+        grid-template-columns: 1fr 1.5fr;
+    }
+
+    .game > :last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .game {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mission {
+        margin: 10px 12px;
+    }
+
+    #city .tile {
+        font-size: 18px;
+    }
+}

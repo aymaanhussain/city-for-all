@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>City For All</title>
+    <link rel="stylesheet" href="style.css?v=4">
+    <script src="script.js?v=4" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>City For All</h1>
+        <p>Build a city where everyone belongs.</p>
+    </header>
+
+    <section class="stats" aria-label="City scores">
+        <div>Budget <strong id="budget">—</strong></div>
+        <div>Accessibility <strong id="access">—</strong></div>
+        <div>Inclusion <strong id="inclusion">—</strong></div>
+        <div>Sustainability <strong id="green">—</strong></div>
+    </section>
+
+    <section class="mission">
+        <h2 id="title">Loading City For All…</h2>
+        <p id="description">
+            If this message remains, the updated script has not loaded.
+        </p>
+    </section>
+
+    <main class="game">
+
+        <section class="panel">
+            <h2>Construction</h2>
+            <div id="buildings"></div>
+
+            <p id="selection">
+                Choose a building, then an empty tile.
+            </p>
+
+            <h3 id="upgrade-title">Building upgrades</h3>
+            <div id="upgrades"></div>
+        </section>
+
+        <section class="panel map-panel">
+            <h2>Your City</h2>
+
+            <div id="city" aria-label="City map"></div>
+
+            <p class="legend">
+                🌱 Land · 🔧 Upgraded · ⚠ Flood risk ·
+                🌊 Flooded · ▰ Evacuation path
+            </p>
+
+            <p class="note">
+                The bottom two rows are at risk of flooding.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>City Updates</h2>
+
+            <p id="message" role="status">Loading game…</p>
+
+            <div id="choices"></div>
+
+            <button id="next" class="primary" disabled>
+                Next Mission
+            </button>
+
+            <button id="restart" disabled>
+                Restart Game
+            </button>
+
+            <h3>Resident Feedback</h3>
+
+            <p class="note">
+                Fictional scenarios for this educational game.
+            </p>
+
+            <div id="feedback" role="log" aria-live="polite"></div>
+        </section>
+
+    </main>
+
+</body>
+</html>
